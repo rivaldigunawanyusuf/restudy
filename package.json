@@ -1,0 +1,26 @@
+{
+  "name": "restudy-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @restudy/shared build && pnpm --filter api build && pnpm --filter web build",
+    "typecheck": "pnpm --filter @restudy/shared build && pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm --filter @restudy/shared build && pnpm --filter @restudy/shared test && pnpm --filter api test",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^9.21.0",
+    "globals": "^15.15.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.25.0"
+  }
+}

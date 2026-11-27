@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796038391004,
+      "tag": "0000_polite_brood",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796038391865,
+      "tag": "0001_btree_gist_and_exclusion",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796075000000,
+      "tag": "0002_reclub_clubs_and_kudos",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --target-size: 24px;
+
+  --bg-canvas-light: #FFFDF7;
+  --bg-canvas-dark: #131722;
+  --bg-surface-light: #FFFFFF;
+  --bg-surface-dark: #1C2232;
+  --bg-recessed-light: #F3EFE6;
+  --bg-recessed-dark: #252D40;
+
+  --border-card-light: #CBD5E1;
+  --border-card-dark: #334155;
+  --card-lip-light: #CBD5E1;
+  --card-lip-dark: #0B0F19;
+  --border-control-light: #64748B;
+  --border-control-dark: #64748B;
+
+  --text-primary-light: #181D27;
+  --text-primary-dark: #F8FAFC;
+  --text-secondary-light: #475467;
+  --text-secondary-dark: #CBD5E1;
+
+  --brand-primary-light: #1D4ED8;
+  --brand-primary-dark: #60A5FA;
+  --brand-primary-ink-light: #FFFFFF;
+  --brand-primary-ink-dark: #0B1120;
+  --brand-edge-light: #1E3A8A;
+  --brand-edge-dark: #3B82F6;
+  --brand-lip-light: #1E3A8A;
+  --brand-lip-dark: #2563EB;
+  --brand-soft-light: #DBEAFE;
+  --brand-soft-dark: #1E3A8A;
+  --brand-tint-light: #EFF6FF;
+  --brand-tint-dark: #172554;
+
+  --accent-primary-light: #FACC15;
+  --accent-primary-dark: #FDE047;
+  --accent-primary-ink-light: #181D27;
+  --accent-primary-ink-dark: #181D27;
+  --accent-edge-light: #A16207;
+  --accent-edge-dark: #EAB308;
+  --accent-lip-light: #CA8A04;
+  --accent-lip-dark: #CA8A04;
+
+  --status-available-bg-light: #DCFCE7;
+  --status-available-bg-dark: #052E16;
+  --status-available-ink-light: #14532D;
+  --status-available-ink-dark: #BBF7D0;
+  --status-available-border-light: #16A34A;
+  --status-available-border-dark: #22C55E;
+  --status-available-lip-light: #15803D;
+  --status-available-lip-dark: #14532D;
+
+  --status-grace-bg-light: #FEF3C7;
+  --status-grace-bg-dark: #451A03;
+  --status-grace-ink-light: #78350F;
+  --status-grace-ink-dark: #FDE68A;
+  --status-grace-border-light: #D97706;
+  --status-grace-border-dark: #F59E0B;
+  --status-grace-lip-light: #B45309;
+  --status-grace-lip-dark: #78350F;
+
+  --status-occupied-bg-light: #FEE2E2;
+  --status-occupied-bg-dark: #450A0A;
+  --status-occupied-ink-light: #7F1D1D;
+  --status-occupied-ink-dark: #FECACA;
+  --status-occupied-border-light: #DC2626;
+  --status-occupied-border-dark: #F87171;
+  --status-occupied-lip-light: #B91C1C;
+  --status-occupied-lip-dark: #7F1D1D;
+
+  --status-maint-bg-light: #E2E8F0;
+  --status-maint-bg-dark: #1E293B;
+  --status-maint-ink-light: #334155;
+  --status-maint-ink-dark: #E2E8F0;
+  --status-maint-border-light: #64748B;
+  --status-maint-border-dark: #94A3B8;
+  --status-maint-lip-light: #475569;
+  --status-maint-lip-dark: #0F172A;
+
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-recessed: var(--bg-recessed-light);
+  --border-card: var(--border-card-light);
+  --card-lip: var(--card-lip-light);
+  --border-control: var(--border-control-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+
+  --brand-primary: var(--brand-primary-light);
+  --brand-primary-ink: var(--brand-primary-ink-light);
+  --brand-edge: var(--brand-edge-light);
+  --brand-lip: var(--brand-lip-light);
+  --brand-soft: var(--brand-soft-light);
+  --brand-tint: var(--brand-tint-light);
+
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-ink: var(--accent-primary-ink-light);
+  --accent-edge: var(--accent-edge-light);
+  --accent-lip: var(--accent-lip-light);
+
+  --status-available-bg: var(--status-available-bg-light);
+  --status-available-ink: var(--status-available-ink-light);
+  --status-available-border: var(--status-available-border-light);
+  --status-available-lip: var(--status-available-lip-light);
+  --status-grace-bg: var(--status-grace-bg-light);
+  --status-grace-ink: var(--status-grace-ink-light);
+  --status-grace-border: var(--status-grace-border-light);
+  --status-grace-lip: var(--status-grace-lip-light);
+  --status-occupied-bg: var(--status-occupied-bg-light);
+  --status-occupied-ink: var(--status-occupied-ink-light);
+  --status-occupied-border: var(--status-occupied-border-light);
+  --status-occupied-lip: var(--status-occupied-lip-light);
+  --status-maint-bg: var(--status-maint-bg-light);
+  --status-maint-ink: var(--status-maint-ink-light);
+  --status-maint-border: var(--status-maint-border-light);
+  --status-maint-lip: var(--status-maint-lip-light);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-recessed: var(--bg-recessed-dark);
+    --border-card: var(--border-card-dark);
+    --card-lip: var(--card-lip-dark);
+    --border-control: var(--border-control-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --brand-primary: var(--brand-primary-dark);
+    --brand-primary-ink: var(--brand-primary-ink-dark);
+    --brand-edge: var(--brand-edge-dark);
+    --brand-lip: var(--brand-lip-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --brand-tint: var(--brand-tint-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-ink: var(--accent-primary-ink-dark);
+    --accent-edge: var(--accent-edge-dark);
+    --accent-lip: var(--accent-lip-dark);
+    --status-available-bg: var(--status-available-bg-dark);
+    --status-available-ink: var(--status-available-ink-dark);
+    --status-available-border: var(--status-available-border-dark);
+    --status-available-lip: var(--status-available-lip-dark);
+    --status-grace-bg: var(--status-grace-bg-dark);
+    --status-grace-ink: var(--status-grace-ink-dark);
+    --status-grace-border: var(--status-grace-border-dark);
+    --status-grace-lip: var(--status-grace-lip-dark);
+    --status-occupied-bg: var(--status-occupied-bg-dark);
+    --status-occupied-ink: var(--status-occupied-ink-dark);
+    --status-occupied-border: var(--status-occupied-border-dark);
+    --status-occupied-lip: var(--status-occupied-lip-dark);
+    --status-maint-bg: var(--status-maint-bg-dark);
+    --status-maint-ink: var(--status-maint-ink-dark);
+    --status-maint-border: var(--status-maint-border-dark);
+    --status-maint-lip: var(--status-maint-lip-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-recessed: light-dark(var(--bg-recessed-light), var(--bg-recessed-dark));
+    --border-card: light-dark(var(--border-card-light), var(--border-card-dark));
+    --card-lip: light-dark(var(--card-lip-light), var(--card-lip-dark));
+    --border-control: light-dark(var(--border-control-light), var(--border-control-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --brand-primary: light-dark(var(--brand-primary-light), var(--brand-primary-dark));
+    --brand-primary-ink: light-dark(var(--brand-primary-ink-light), var(--brand-primary-ink-dark));
+    --brand-edge: light-dark(var(--brand-edge-light), var(--brand-edge-dark));
+    --brand-lip: light-dark(var(--brand-lip-light), var(--brand-lip-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --brand-tint: light-dark(var(--brand-tint-light), var(--brand-tint-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-primary-ink: light-dark(var(--accent-primary-ink-light), var(--accent-primary-ink-dark));
+    --accent-edge: light-dark(var(--accent-edge-light), var(--accent-edge-dark));
+    --accent-lip: light-dark(var(--accent-lip-light), var(--accent-lip-dark));
+    --status-available-bg: light-dark(var(--status-available-bg-light), var(--status-available-bg-dark));
+    --status-available-ink: light-dark(var(--status-available-ink-light), var(--status-available-ink-dark));
+    --status-available-border: light-dark(var(--status-available-border-light), var(--status-available-border-dark));
+    --status-available-lip: light-dark(var(--status-available-lip-light), var(--status-available-lip-dark));
+    --status-grace-bg: light-dark(var(--status-grace-bg-light), var(--status-grace-bg-dark));
+    --status-grace-ink: light-dark(var(--status-grace-ink-light), var(--status-grace-ink-dark));
+    --status-grace-border: light-dark(var(--status-grace-border-light), var(--status-grace-border-dark));
+    --status-grace-lip: light-dark(var(--status-grace-lip-light), var(--status-grace-lip-dark));
+    --status-occupied-bg: light-dark(var(--status-occupied-bg-light), var(--status-occupied-bg-dark));
+    --status-occupied-ink: light-dark(var(--status-occupied-ink-light), var(--status-occupied-ink-dark));
+    --status-occupied-border: light-dark(var(--status-occupied-border-light), var(--status-occupied-border-dark));
+    --status-occupied-lip: light-dark(var(--status-occupied-lip-light), var(--status-occupied-lip-dark));
+    --status-maint-bg: light-dark(var(--status-maint-bg-light), var(--status-maint-bg-dark));
+    --status-maint-ink: light-dark(var(--status-maint-ink-light), var(--status-maint-ink-dark));
+    --status-maint-border: light-dark(var(--status-maint-border-light), var(--status-maint-border-dark));
+    --status-maint-lip: light-dark(var(--status-maint-lip-light), var(--status-maint-lip-dark));
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  accent-color: var(--brand-primary);
+  scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  .heading-page {
+    font-family: 'Fredoka Variable', 'Fredoka', 'Plus Jakarta Sans Variable', sans-serif;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .heading-section {
+    font-family: 'Fredoka Variable', 'Fredoka', 'Plus Jakarta Sans Variable', sans-serif;
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  label:has(input[type='checkbox'], input[type='radio']),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(
+    button,
+    select,
+    textarea,
+    input:not([type='checkbox'], [type='radio']),
+    [role='button'],
+    nav a,
+    label:has(input[type='checkbox'], input[type='radio'])
+  ) {
+    min-block-size: var(--target-size);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+}
+
+.quest-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-card);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 0 0 var(--card-lip);
+}
+
+.ticket-card {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-card);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 0 0 var(--card-lip);
+  overflow: visible;
+}
+
+.ticket-divider {
+  position: relative;
+  margin-inline: -2px;
+  border-top: 2px dashed var(--border-card);
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--border-card);
+}
+
+.ticket-divider::before {
+  left: -9px;
+  border-left-color: transparent;
+}
+
+.ticket-divider::after {
+  right: -9px;
+  border-right-color: transparent;
+}
+
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  font-family: 'Fredoka Variable', 'Fredoka', 'Plus Jakarta Sans Variable', sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  border-radius: 0.875rem;
+  border: 2px solid var(--btn-edge, var(--border-control));
+  box-shadow: 0 4px 0 0 var(--btn-lip, var(--card-lip));
+  translate: 0 0;
+  transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .btn-tactile:hover:not(:disabled) {
+    translate: 0 -1px;
+    box-shadow: 0 5px 0 0 var(--btn-lip, var(--card-lip));
+  }
+}
+
+.btn-tactile:active:not(:disabled) {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 0 var(--btn-lip, var(--card-lip));
+}
+
+.btn-tactile:disabled {
+  opacity: 0.55;
+  box-shadow: 0 2px 0 0 var(--btn-lip, var(--card-lip));
+}
+
+.btn-cobalt {
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-ink);
+  --btn-edge: var(--brand-edge);
+  --btn-lip: var(--brand-lip);
+}
+
+.btn-gold {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  --btn-edge: var(--accent-edge);
+  --btn-lip: var(--accent-lip);
+}
+
+.btn-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  --btn-edge: var(--border-control);
+  --btn-lip: var(--card-lip);
+}
+
+.btn-danger-soft {
+  background-color: var(--status-occupied-bg);
+  color: var(--status-occupied-ink);
+  --btn-edge: var(--status-occupied-border);
+  --btn-lip: var(--status-occupied-lip);
+}
+
+.seat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--brand-edge);
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-ink);
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.seat-open-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 2px dashed var(--border-control);
+  background-color: var(--bg-recessed);
+  color: var(--text-secondary);
+  font-family: 'Fredoka Variable', 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quest-dialog {
+  width: min(100% - 1.5rem, 38rem);
+  max-height: 90dvh;
+  margin: auto;
+  border: 2px solid var(--border-card);
+  border-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 8px 0 0 var(--card-lip);
+  padding: 0;
+  overflow-y: auto;
+}
+
+.quest-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.chip-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2.5rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--border-card);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 3px 0 0 var(--card-lip);
+  translate: 0 0;
+  transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+}
+
+.chip-tactile:active:not(:disabled) {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 0 var(--card-lip);
+}
+
+.chip-tactile[aria-pressed='true'] {
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-ink);
+  border-color: var(--brand-edge);
+  box-shadow: 0 2px 0 0 var(--brand-lip);
+  translate: 0 1px;
+}
+
+.choice-tile {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-card);
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 0 var(--card-lip);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.choice-tile:has(input:checked),
+.choice-tile.is-selected {
+  background-color: var(--brand-tint);
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 0 0 var(--brand-lip);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 2px solid var(--border-control);
+  background-color: var(--bg-surface);
+  padding: 0.6875rem 0.9375rem;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.field-group:has(:user-invalid) .field-input {
+  border-color: var(--status-occupied-border);
+  background-color: var(--status-occupied-bg);
+}
+
+.quest-meter {
+  height: 0.875rem;
+  width: 100%;
+  border-radius: 9999px;
+  border: 2px solid var(--border-card);
+  background-color: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.quest-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: width 200ms ease-out;
+}
+
+.quest-meter-fill-gold {
+  background-color: var(--accent-primary);
+}
+
+.quest-meter-fill-mint {
+  background-color: var(--status-available-border);
+}
+
+.lobby-grid {
+  container: lobby-grid / inline-size;
+}
+
+.lobby-grid-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+}
+
+@container lobby-grid (inline-size > 40rem) {
+  .lobby-grid-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pod-list-grid {
+  container: pod-list / inline-size;
+}
+
+.pod-list-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+@container pod-list (inline-size > 34rem) {
+  .pod-list-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mobile-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.nav-link-item {
+  border: 2px solid transparent;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, translate 120ms ease-out;
+}
+
+.nav-link-item[aria-current='page'] {
+  background-color: var(--brand-tint);
+  color: var(--text-primary);
+  font-weight: 700;
+  border-color: var(--brand-primary);
+  box-shadow: 0 3px 0 0 var(--brand-lip);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
